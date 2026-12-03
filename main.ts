@@ -5,7 +5,7 @@
 // Run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // The program writes the same bytes on every run (a straight file copy).
 
-import { copyFileSync, existsSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SRC = new URL("./entry.png", import.meta.url);
@@ -39,5 +39,6 @@ if (isPng) {
   if (w < 1 || h < 1) fail(`entry.png is ${w}x${h} pixels (min 1x1)`);
 }
 
+mkdirSync(OUT_DIR, { recursive: true });
 copyFileSync(SRC, DST);
 console.log(`main.ts: copied entry.png (${buf.length} bytes) to ${DST}`);
